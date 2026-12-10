@@ -1,0 +1,95 @@
+import { aplicativo } from '../data/aplicativo.js';
+import { combos } from '../data/combos.js';
+import { mensagens, whatsapp } from '../data/empresa.js';
+import { planosInternet, planosTv } from '../data/planos.js';
+import { button, divider, esc, icon, moeda, planCard, sectionHeading, waButton } from '../components/ui.js';
+
+const plural = (n, singular, plural) => `${n} ${n === 1 ? singular : plural}`;
+const precoMensagem = valor => moeda(valor).replace(/\u00a0/g, ' ');
+
+export function hero() {
+  return `<section class="hero electric-background" aria-labelledby="hero-title"><canvas class="electric-canvas" data-electric="hero" aria-hidden="true"></canvas><div class="hero-grain" aria-hidden="true"></div><div class="shell hero-grid"><div class="hero-copy reveal"><h1 id="hero-title">Sua conexão.<br><span>Suas possibilidades.</span></h1><p>Conheça as soluções de internet móvel, entretenimento digital e planos de revenda da KS NET ILIMITADA.</p><div class="hero-actions">${button('Baixar aplicativo','/download',{iconName:'down'})}${button('Conhecer os planos','/internet',{variant:'outline',iconName:'layers'})}${waButton('Falar no WhatsApp',mensagens.geral,{variant:'quiet'})}</div><div class="android-note">${icon('phone')} Aplicativo para Android</div></div><div class="hero-device reveal"><div class="energy-orbit" aria-hidden="true"></div><div class="phone-frame"><img src="/images/aplicativo.webp" width="842" height="1870" alt="Captura do aplicativo KS NET ILIMITADA com informações privadas ocultas" fetchpriority="high"></div></div></div><div class="hero-floor" aria-hidden="true"></div></section>`;
+}
+
+export function pillars() {
+  return `<div class="pillars shell" aria-label="Soluções da KS NET ILIMITADA"><a href="/internet">${icon('wifi')}<span><strong>Internet móvel</strong><small>Para celulares Android</small></span>${icon('arrow')}</a><a href="/ks-play-tv">${icon('tv')}<span><strong>KS Play TV</strong><small>Entretenimento digital</small></span>${icon('arrow')}</a><a href="/revenda">${icon('layers')}<span><strong>Revenda</strong><small>Uma nova oportunidade</small></span>${icon('arrow')}</a></div>`;
+}
+
+export function benefits() {
+  const itens = [
+    ['phone','Aplicativo para Android','Acesso pelo aplicativo oficial em celulares compatíveis.'],
+    ['down','Facilidade de instalação','Baixe o APK e siga o passo a passo de instalação.'],
+    ['arrow','Contratação simplificada','Converse diretamente com a equipe pelo WhatsApp.'],
+    ['layers','Opções de planos','Escolha entre internet móvel, TV e combos.'],
+    ['whatsapp','Atendimento pelo WhatsApp','Tire dúvidas e solicite orientações.'],
+    ['spark','Praticidade','Informações e atendimento reunidos em um só lugar.'],
+    ['globe','Planos de revenda','Conheça as condições para comercializar os serviços.'],
+    ['tv','Entretenimento digital','Encontre opções da KS Play TV para suas telas.']
+  ];
+  return `<section class="section benefits-section" id="beneficios"><div class="shell">${sectionHeading('01 / POR QUE KS NET','Tudo o que você precisa para começar.','Soluções apresentadas com clareza, do primeiro contato à instalação.')}<div class="benefits-grid">${itens.map(([i,t,d])=>`<article class="benefit reveal">${icon(i)}<h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
+}
+
+export function internetSection() {
+  const cards = planosInternet.length ? `<div class="plans-grid internet-plans">${planosInternet.map(p => planCard({ titulo:p.nome, preco:p.preco, detalhes:[plural(p.acessos,'acesso','acessos'),`${p.validade} dias de validade`,...(p.beneficios||[])], mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o plano de internet ${p.nome} no valor de ${precoMensagem(p.preco)}.`,tipo:'internet' })).join('')}</div>` : `<div class="internet-empty electric-border reveal"><div class="empty-symbol">${icon('wifi')}</div><div><h3>Planos de internet em atualização</h3><p>Os valores e condições serão publicados aqui assim que confirmados. Nossa equipe pode apresentar as opções disponíveis pelo WhatsApp.</p></div>${waButton('Consultar planos',mensagens.internet,{variant:'outline'})}</div>`;
+  return `<section class="section internet-section" id="planos-internet"><div class="shell">${sectionHeading('02 / INTERNET MÓVEL','Internet para acompanhar o seu ritmo.','Conheça as opções de acesso para Android e contrate com orientação da nossa equipe.')}${cards}</div></section>`;
+}
+
+export function tvSection() {
+  return `<section class="section tv-section" id="ks-play-tv"><div class="shell"><div class="tv-feature reveal"><img src="/images/ks-play-tv.webp" alt="Televisor com arte abstrata de ondas elétricas azuis" width="1536" height="1024" loading="lazy"><div>${sectionHeading('03 / KS PLAY TV','Seu entretenimento em um só lugar.','Escolha a quantidade de telas para o seu plano. Validade de 30 dias.')}</div></div><div class="plans-grid">${planosTv.map(p=>planCard({titulo:plural(p.telas,'tela','telas'),preco:p.preco,detalhes:[plural(p.telas,'tela simultânea','telas simultâneas'),'30 dias de validade'],mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o plano KS PLAY TV de ${plural(p.telas,'tela','telas')} no valor de ${precoMensagem(p.preco)}.`})).join('')}</div><p class="section-footnote">Consulte o suporte para informações sobre funcionamento e conteúdos autorizados.</p></div></section>`;
+}
+
+export function combosSection() {
+  return `<section class="section combos-section" id="combos"><div class="shell">${sectionHeading('04 / COMBOS','Duas experiências. Uma escolha.','Internet móvel e KS Play TV em opções combinadas com validade de 30 dias.')}<div class="plans-grid">${combos.map(p=>planCard({titulo:`${plural(p.telas,'tela','telas')} + ${plural(p.acessos,'acesso','acessos')}`,preco:p.preco,detalhes:[plural(p.telas,'tela de TV','telas de TV'),plural(p.acessos,'acesso de internet','acessos de internet'),'30 dias de validade'],mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o combo de ${plural(p.telas,'tela','telas')} + ${plural(p.acessos,'acesso de internet','acessos de internet')} no valor de ${precoMensagem(p.preco)}.`,destaque:p.destaque,tipo:'combo'})).join('')}</div></div></section>`;
+}
+
+export function resellerSection() {
+  return `<section class="section reseller-section" id="revenda"><div class="shell reseller-grid"><div class="reseller-copy">${sectionHeading('05 / REVENDA','Transforme conexões em oportunidades.','Conheça os planos de revenda da KS NET ILIMITADA e descubra como começar a comercializar nossos serviços.')}<p>A revenda pode ser uma opção para buscar renda extra. Fale com nossa equipe para conhecer valores, condições e orientações disponíveis.</p>${waButton('Quero ser revendedor',mensagens.revenda,{variant:'gold',iconName:'arrow'})}</div><div class="reseller-visual electric-border reveal"><div class="reseller-orbit">${icon('globe')}</div><div class="reseller-line"><span>01</span><strong>Conheça os serviços</strong></div><div class="reseller-line"><span>02</span><strong>Consulte as condições</strong></div><div class="reseller-line"><span>03</span><strong>Converse com a equipe</strong></div></div></div></section>`;
+}
+
+export function downloadSection() {
+  return `<section class="section download-section" id="aplicativo"><div class="shell download-grid"><div>${sectionHeading('06 / APLICATIVO','A conexão começa aqui.','Baixe o aplicativo oficial da KS NET ILIMITADA e siga o tutorial para instalar no Android.')}<div class="app-identity"><img src="/images/logo.webp" width="54" height="54" alt=""><div><strong>${esc(aplicativo.nome)}</strong><span>Aplicativo oficial para Android</span></div></div><div class="app-meta"><div><span>Versão</span><strong>${esc(aplicativo.versao)}</strong></div><div><span>Tamanho</span><strong>${esc(aplicativo.tamanhoMb)}</strong></div><div><span>Compatibilidade</span><strong>${esc(aplicativo.androidMinimo)}</strong></div><div><span>Última atualização</span><strong>${aplicativo.ultimaAtualizacao ? esc(aplicativo.ultimaAtualizacao) : 'Não informada'}</strong></div></div>${aplicativo.disponivel ? button('Baixar APK oficial',aplicativo.arquivo,{iconName:'down',attrs:'download="ks-net-ilimitada.apk" data-apk-download'}) : '<p class="notice">Download temporariamente indisponível. Fale com o suporte para mais informações.</p>'}<p class="download-note">O botão inicia o download do APK. Para contratar um plano, entre em contato pelo WhatsApp.</p></div><div class="download-phone reveal"><div class="phone-frame"><img src="/images/aplicativo.webp" width="842" height="1870" alt="Tela do aplicativo KS NET ILIMITADA com dados privados ocultos" loading="lazy"></div></div></div></section>`;
+}
+
+const etapas = [
+  ['down','Baixe o aplicativo oficial','Use o botão de download deste site.'],
+  ['phone','Abra o arquivo APK','Localize o arquivo baixado no seu celular Android.'],
+  ['shield','Autorize a instalação, se solicitado','Permita temporariamente a instalação pela fonte utilizada, mantendo as proteções de segurança do aparelho.'],
+  ['check','Instale e abra','Conclua a instalação e abra o aplicativo.'],
+  ['whatsapp','Fale com a equipe','Entre em contato pelo WhatsApp para contratar um plano e receber instruções de acesso.'],
+  ['spark','Configure com o suporte','Siga as orientações oficiais fornecidas pela equipe.']
+];
+export function installSection({ image=false }={}) {
+  return `<section class="section install-section" id="como-instalar"><div class="shell">${sectionHeading('07 / PASSO A PASSO','Pronto para instalar.','Siga estas etapas no seu celular Android.')}${image?'<div class="install-image"><img src="/images/aplicativo.webp" alt="Captura do aplicativo com dados privados ocultos" width="842" height="1870" loading="lazy"><p>Visual do aplicativo oficial. Dados de acesso ocultos nesta apresentação.</p></div>':''}<ol class="steps">${etapas.map(([i,t,d],n)=>`<li class="reveal"><span class="step-number">${String(n+1).padStart(2,'0')}</span><div class="step-content">${icon(i)}<h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol><div class="steps-actions">${button('Ir para o download','/download',{iconName:'down'})}${waButton('Ajuda na instalação',mensagens.instalacao,{variant:'outline'})}</div></div></section>`;
+}
+
+const perguntas = [
+  ['Como faço para contratar?','Escolha um plano de TV ou combo e toque em “Contratar pelo WhatsApp”. Para internet móvel, fale com nossa equipe para conhecer as opções disponíveis.'],
+  ['O aplicativo funciona no iPhone?','O aplicativo disponibilizado neste site é para Android. Para outras opções, consulte o suporte.'],
+  ['Como baixar o aplicativo?','Acesse a página Download e toque em “Baixar APK oficial”. O arquivo será baixado diretamente deste site.'],
+  ['Como instalar o APK?','Abra o arquivo baixado. Se o Android solicitar, autorize temporariamente a instalação pela fonte utilizada. Depois, conclua a instalação e abra o aplicativo.'],
+  ['Como funcionam os combos?','Cada combo reúne a quantidade de telas da KS Play TV e de acessos de internet indicada no card, com validade de 30 dias. Consulte o suporte para detalhes de utilização.'],
+  ['Qual é a validade dos planos de TV?','Os planos da KS Play TV apresentados neste site têm validade de 30 dias.'],
+  ['Como me tornar um revendedor?','Acesse a página Revenda e fale com nossa equipe pelo WhatsApp para conhecer os planos e condições.'],
+  ['Como atualizar o aplicativo?','Consulte esta página para verificar a versão disponível. Se precisar de orientação para atualizar, fale com o suporte.'],
+  ['Como entrar em contato com o suporte?','Acesse a página Suporte ou use o botão de WhatsApp do site.']
+];
+export function faqSection() {
+  return `<section class="section faq-section" id="perguntas"><div class="shell faq-grid">${sectionHeading('08 / DÚVIDAS FREQUENTES','Tudo mais claro, em poucas respostas.','Se precisar de uma orientação específica, nossa equipe atende pelo WhatsApp.')}<div class="faq-list">${perguntas.map(([q,a])=>`<details class="faq-item"><summary><span>${q}</span>${icon('plus')}</summary><div class="faq-answer"><p>${a}</p></div></details>`).join('')}</div></div></section>`;
+}
+
+export function supportSection() {
+  return `<section class="section support-section" id="suporte"><div class="shell support-grid"><div>${sectionHeading('09 / ATENDIMENTO','A gente ajuda você a seguir.','Escolha o assunto e inicie uma conversa com a equipe da KS NET ILIMITADA.')}<p class="support-number">${icon('whatsapp')} (48) 99620-7709</p></div><div class="support-links">${[['Planos de internet',mensagens.internet],['Ajuda na instalação',mensagens.instalacao],['Suporte técnico',mensagens.suporte],['Quero ser revendedor',mensagens.revenda]].map(([t,m])=>`<a href="${whatsapp(m)}" target="_blank" rel="noopener noreferrer"><span>${t}</span>${icon('arrow')}</a>`).join('')}</div></div></section>`;
+}
+
+export function pageIntro(title, text, label) {
+  return `<section class="page-intro electric-background"><canvas class="electric-canvas" data-electric="intro" aria-hidden="true"></canvas><div class="shell"><span class="section-index">${esc(label)}</span><h1>${title}</h1><p>${text}</p></div></section>`;
+}
+
+export function home() {
+  return `${hero()}${pillars()}${divider()}${benefits()}${divider()}${internetSection()}${divider()}${tvSection()}${divider()}${combosSection()}${divider()}${resellerSection()}${divider()}${downloadSection()}${divider()}${installSection()}${divider()}${faqSection()}${divider()}${supportSection()}`;
+}
+
+export function legalPage(kind) {
+  if (kind === 'privacy') return `${pageIntro('Política de privacidade','Informações sobre os dados tratados durante a visita ao site.','PRIVACIDADE')}<article class="legal-content shell"><h2>Sobre este site</h2><p>Este site apresenta os serviços da KS NET ILIMITADA e oferece links para contato via WhatsApp e download do aplicativo Android. Não há cadastro de usuários, login ou banco de dados neste site.</p><h2>Contato pelo WhatsApp</h2><p>Ao escolher um botão de contato, você será direcionado ao WhatsApp. A mensagem pré-preenchida identifica o assunto do seu interesse. O tratamento das mensagens trocadas ocorre também conforme as regras da plataforma WhatsApp.</p><h2>Medição de acesso</h2><p>O Google Analytics 4 pode ser habilitado pelo responsável do site. Quando habilitado, ele poderá registrar interações, como o clique no download do APK. Esse evento representa um clique, não confirma que o download terminou. Consulte a configuração de privacidade do navegador para gerenciar tecnologias de rastreamento.</p><h2>Aplicativo Android</h2><p>O APK é disponibilizado para download direto. Esta política descreve o site; para dúvidas sobre dados e permissões usados pelo aplicativo, entre em contato com a equipe antes de instalar.</p><h2>Contato</h2><p>Para dúvidas sobre esta política, fale com a KS NET ILIMITADA pelo WhatsApp ${waButton('(48) 99620-7709',mensagens.geral,{variant:'text'})}.</p></article>`;
+  return `${pageIntro('Termos de uso','Condições gerais para utilizar este site e suas informações.','TERMOS DE USO')}<article class="legal-content shell"><h2>Uso do site</h2><p>As informações apresentadas neste site ajudam você a conhecer os serviços da KS NET ILIMITADA. As condições específicas de contratação devem ser confirmadas com a equipe pelo WhatsApp.</p><h2>Planos e valores</h2><p>Os preços publicados para KS Play TV e combos são os informados pela empresa para este site. Planos de internet e de revenda dependem de consulta. Antes de contratar, confirme as condições aplicáveis com a equipe.</p><h2>Download do aplicativo</h2><p>O APK é oferecido diretamente neste site para Android. Siga o tutorial de instalação e as orientações oficiais do suporte. A compatibilidade do dispositivo e a autorização de instalação são verificadas pelo Android.</p><h2>Conteúdo e marcas</h2><p>A marca KS NET ILIMITADA e os materiais próprios apresentados neste site pertencem aos respectivos titulares. O conteúdo de entretenimento deve ser utilizado conforme as autorizações e condições informadas pela empresa.</p><h2>Dúvidas</h2><p>Entre em contato com a equipe pelo ${waButton('WhatsApp',mensagens.geral,{variant:'text'})}.</p></article>`;
+}

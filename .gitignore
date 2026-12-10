@@ -1,0 +1,8 @@
+dist/
+.env
+node_modules/
+.playwright-mcp/
+painel.webp
+KS_NET_5.1.0.apk
+pronmpt.txt
+*.log
