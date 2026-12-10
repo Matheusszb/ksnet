@@ -4,8 +4,8 @@ export const empresa = {
   whatsappExibicao: '(48) 99620-7709',
   desenvolvedora: 'MTS Arts',
   desenvolvedoraUrl: 'https://mtsarts.com.br',
-  // SITE_URL prevalece; a URL de produção da Vercel serve como alternativa.
-  siteUrl: (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, ''),
+  // Endereço oficial confirmado. SITE_URL permite uma futura troca de domínio.
+  siteUrl: (process.env.SITE_URL || 'https://ksnetilimitada.vercel.app').replace(/\/$/, ''),
   ga4Id: process.env.GA4_MEASUREMENT_ID || ''
 };
 

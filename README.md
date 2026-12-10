@@ -74,7 +74,7 @@ Quando configurado, o site envia o evento personalizado `apk_download` ao clicar
 
 1. Envie o projeto para um repositório GitHub. Confirme que o APK em `public/downloads/` é o arquivo oficial e que nenhuma captura com dados privados será versionada.
 2. Importe o repositório na Vercel. `vercel.json` define o comando `npm run build` e a pasta `dist`.
-3. Configure `SITE_URL` com o domínio HTTPS definitivo, sem barra final, por exemplo `https://seu-dominio.com.br`. O build gera URLs canônicas e `sitemap.xml` com esse endereço. Se `SITE_URL` não estiver definido, o build usa `VERCEL_PROJECT_PRODUCTION_URL` quando a Vercel disponibilizar essa variável; habilite a exposição das variáveis de sistema nas configurações do projeto. Localmente, sem essas variáveis, o sitemap existe sem URLs para evitar inventar um domínio.
+3. O endereço oficial configurado é `https://ksnetilimitada.vercel.app`. O build usa esse endereço para canonical, sitemap, Open Graph e dados estruturados. Para uma futura troca de domínio, configure `SITE_URL` com o novo endereço HTTPS, sem barra final, e gere uma nova publicação.
 4. Configure `GA4_MEASUREMENT_ID` se desejar medir cliques no download.
 5. Faça o deploy e confira as páginas, o APK e `https://seu-dominio.com.br/sitemap.xml`.
 
@@ -84,7 +84,7 @@ Em *Project Settings → Domains*, adicione o domínio personalizado e siga os r
 
 ### Google Search Console e Bing Webmaster Tools
 
-Adicione a propriedade do domínio na ferramenta, confirme a posse pelo método recomendado e envie `https://seu-dominio.com.br/sitemap.xml`. O arquivo `robots.txt` aponta para o sitemap quando `SITE_URL` está configurado. Os metadados e JSON-LD são gerados por página; não há avaliações ou dados comerciais inventados. Se usar Bing Webmaster Tools, repita o processo de verificação e envio do sitemap.
+Adicione a propriedade de prefixo de URL `https://ksnetilimitada.vercel.app` na ferramenta, confirme a posse pelo método recomendado e envie `https://ksnetilimitada.vercel.app/sitemap.xml`. O arquivo `robots.txt` aponta para esse sitemap. Os metadados e JSON-LD são gerados por página; não há avaliações ou dados comerciais inventados. Se usar Bing Webmaster Tools, repita o processo de verificação e envio do sitemap.
 
 ## Estrutura
 
@@ -104,7 +104,6 @@ dist/                      saída gerada, não versionada
 
 ## Informações pendentes
 
-- Domínio definitivo para `SITE_URL`.
 - Data oficial da última atualização do APK.
 - ID de medição do GA4, se a empresa optar pela integração.
 - Confirmação jurídica e comercial sobre o catálogo autorizado da KS Play TV e revisão final dos textos legais.
