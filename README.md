@@ -32,7 +32,7 @@ O resultado fica em `dist/`. Cada rota tem HTML próprio, inclusive a página 40
 
 ### Adicionar planos de internet
 
-O array `planosInternet` começa vazio para evitar a publicação de ofertas não confirmadas. Insira objetos como este **somente após a confirmação comercial**:
+O array `planosInternet` contém os quatro planos confirmados de 1, 2, 3 e 5 acessos. Para atualizar uma oferta, edite seu objeto mantendo os dados comerciais confirmados:
 
 ```js
 {
@@ -48,7 +48,7 @@ O card, preço formatado e mensagem de contratação pelo WhatsApp são gerados 
 
 ### Revenda
 
-O texto e a chamada da página estão em `src/pages/sections.js`, na função `resellerSection`. Inclua valores e condições somente depois de confirmados com a empresa.
+A abertura de painel e os planos mensais estão em `src/data/planos.js`, nos campos `aberturaPainel` e `planosRevenda`. A seção `resellerSection` gera os cartões e mensagens do WhatsApp a partir desses dados.
 
 ## Substituir o APK
 
@@ -104,8 +104,6 @@ dist/                      saída gerada, não versionada
 
 ## Informações pendentes
 
-- Valores, acessos, validades e benefícios confirmados dos planos individuais de internet.
-- Valores, condições e benefícios de revenda.
 - Domínio definitivo para `SITE_URL`.
 - Data oficial da última atualização do APK.
 - ID de medição do GA4, se a empresa optar pela integração.

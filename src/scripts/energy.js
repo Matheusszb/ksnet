@@ -130,7 +130,9 @@ export function initEnergy() {
   const allowed=()=>!document.hidden && !motion.matches;
 
   function resize(scene) {
+    if (!active.has(scene) || !allowed()) { scene.needsResize=true; return; }
     const {canvas}=scene;
+    scene.needsResize=false;
     scene.compact=small.matches;
     scene.w=canvas.clientWidth; scene.h=canvas.clientHeight;
     if(!scene.w||!scene.h) return;
@@ -157,7 +159,10 @@ export function initEnergy() {
   }
   function sync() {
     document.documentElement.classList.toggle('energy-running',allowed());
-    if(allowed() && active.size) {if(!frame)frame=requestAnimationFrame(tick);}
+    if(allowed() && active.size) {
+      for (const scene of active) if (scene.needsResize || !scene.track) resize(scene);
+      if(!frame)frame=requestAnimationFrame(tick);
+    }
     else {cancelAnimationFrame(frame);frame=0;previous=0;}
   }
   const sizes=new ResizeObserver(entries=>{
@@ -170,6 +175,7 @@ export function initEnergy() {
       canvas.setAttribute('aria-hidden','true');
       const ctx=canvas.getContext('2d');
       if(!ctx)continue;
+      canvas.width=1; canvas.height=1;
       host.prepend(canvas);
       const scene={...config,canvas,ctx,colors:palette[config.color],seed:283+idx*153};
       scenes.set(host,scene);sizes.observe(canvas);
@@ -179,7 +185,12 @@ export function initEnergy() {
     for(const e of entries) {
       const host=e.target, scene=scenes.get(host);
       host.classList.toggle('energy-visible',e.isIntersecting);
-      if(scene) {if(e.isIntersecting)active.add(scene);else active.delete(scene);}
+      if(scene) {
+        if(e.isIntersecting) {
+          active.add(scene);
+          if(scene.needsResize || !scene.track) resize(scene);
+        } else active.delete(scene);
+      }
       if(e.isIntersecting && host.matches('.section-heading,.hero-copy,.benefit,.plan-card')) host.classList.add('energy-entered');
     }
     sync();

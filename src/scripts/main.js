@@ -21,7 +21,11 @@ mobileNav?.addEventListener('click', event => {
   if (event.target.closest('a')) closeMenu();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeMenu();
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    const restoreFocus = mobileNav?.contains(document.activeElement);
+    closeMenu();
+    if (restoreFocus) menuButton.focus();
+  }
 });
 document.addEventListener('click', event => {
   if (!event.target.closest('.site-header')) closeMenu();
