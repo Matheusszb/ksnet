@@ -8,7 +8,7 @@ const plural = (n, singular, plural) => `${n} ${n === 1 ? singular : plural}`;
 const precoMensagem = valor => moeda(valor).replace(/\u00a0/g, ' ');
 
 export function hero() {
-  return `<section class="hero electric-background" aria-labelledby="hero-title"><canvas class="electric-canvas" data-electric="hero" aria-hidden="true"></canvas><div class="hero-grain" aria-hidden="true"></div><div class="shell hero-grid"><div class="hero-copy reveal"><h1 id="hero-title">Sua conexão.<br><span>Suas possibilidades.</span></h1><p>Conheça as soluções de internet móvel, entretenimento digital e planos de revenda da KS NET ILIMITADA.</p><div class="hero-actions">${button('Baixar aplicativo','/download',{iconName:'down'})}${button('Conhecer os planos','/internet',{variant:'outline',iconName:'layers'})}${waButton('Falar no WhatsApp',mensagens.geral,{variant:'quiet'})}</div><div class="android-note">${icon('phone')} Aplicativo para Android</div></div><div class="hero-device reveal"><div class="energy-orbit" aria-hidden="true"></div><div class="phone-frame"><img src="/images/aplicativo.webp" width="842" height="1870" alt="Captura do aplicativo KS NET ILIMITADA com informações privadas ocultas" fetchpriority="high"></div></div></div><div class="hero-floor" aria-hidden="true"></div></section>`;
+  return `<section class="hero" aria-labelledby="hero-title"><div class="shell hero-grid"><div class="hero-brandmark"><img src="/images/logo.webp" width="360" height="360" alt="Logomarca oficial da KS NET ILIMITADA" fetchpriority="high"></div><div class="hero-copy"><span class="hero-kicker">Internet móvel · KS Play TV · Combos</span><h1 id="hero-title">Internet e entretenimento <span>em um só lugar.</span></h1><p>Escolha como se conectar e aproveitar suas telas. A KS NET ILIMITADA reúne planos para Android, KS Play TV e atendimento direto pelo WhatsApp.</p><div class="hero-actions">${waButton('Contratar pelo WhatsApp',mensagens.geral,{iconName:'arrow'})}${button('Ver planos','/combos',{variant:'outline',iconName:'layers'})}</div><a class="hero-download" href="/download">${icon('down')} Baixar aplicativo para Android ${icon('arrow')}</a></div><div class="hero-device"><div class="phone-frame"><img src="/images/aplicativo.webp" width="842" height="1870" alt="Captura do aplicativo KS NET ILIMITADA com informações privadas ocultas" fetchpriority="high"></div></div></div></section>`;
 }
 
 export function pillars() {
@@ -17,16 +17,12 @@ export function pillars() {
 
 export function benefits() {
   const itens = [
-    ['phone','Aplicativo para Android','Acesso pelo aplicativo oficial em celulares compatíveis.'],
-    ['down','Facilidade de instalação','Baixe o APK e siga o passo a passo de instalação.'],
-    ['arrow','Contratação simplificada','Converse diretamente com a equipe pelo WhatsApp.'],
-    ['layers','Opções de planos','Escolha entre internet móvel, TV e combos.'],
-    ['whatsapp','Atendimento pelo WhatsApp','Tire dúvidas e solicite orientações.'],
-    ['spark','Praticidade','Informações e atendimento reunidos em um só lugar.'],
-    ['globe','Planos de revenda','Conheça as condições para comercializar os serviços.'],
-    ['tv','Entretenimento digital','Encontre opções da KS Play TV para suas telas.']
+    ['phone','Feito para Android','Aplicativo oficial com download direto e instalação orientada.'],
+    ['tv','TV para suas telas','Planos KS Play TV com opções de 1 a 4 telas.'],
+    ['layers','Planos combinados','Internet móvel e entretenimento em um mesmo combo.'],
+    ['whatsapp','Conversa direta','Escolha o serviço e fale com a equipe pelo WhatsApp.']
   ];
-  return `<section class="section benefits-section" id="beneficios"><div class="shell">${sectionHeading('01 / POR QUE KS NET','Tudo o que você precisa para começar.','Soluções apresentadas com clareza, do primeiro contato à instalação.')}<div class="benefits-grid">${itens.map(([i,t,d])=>`<article class="benefit reveal">${icon(i)}<h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
+  return `<section class="section benefits-section" id="beneficios"><div class="shell">${sectionHeading('01 / PRINCIPAIS BENEFÍCIOS','Tudo conectado ao que você precisa.','Opções claras para escolher, instalar e contratar com orientação da equipe.')}<div class="benefits-grid">${itens.map(([i,t,d])=>`<article class="benefit">${icon(i)}<h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>`;
 }
 
 export function internetSection() {
@@ -39,7 +35,23 @@ export function tvSection() {
 }
 
 export function combosSection() {
-  return `<section class="section combos-section" id="combos"><div class="shell">${sectionHeading('04 / COMBOS','Duas experiências. Uma escolha.','Internet móvel e KS Play TV em opções combinadas com validade de 30 dias.')}<div class="plans-grid">${combos.map(p=>planCard({titulo:`${plural(p.telas,'tela','telas')} + ${plural(p.acessos,'acesso','acessos')}`,preco:p.preco,detalhes:[plural(p.telas,'tela de TV','telas de TV'),plural(p.acessos,'acesso de internet','acessos de internet'),'30 dias de validade'],mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o combo de ${plural(p.telas,'tela','telas')} + ${plural(p.acessos,'acesso de internet','acessos de internet')} no valor de ${precoMensagem(p.preco)}.`,destaque:p.destaque,tipo:'combo'})).join('')}</div></div></section>`;
+  return `<section class="section combos-section" id="combos"><div class="shell">${sectionHeading('04 / COMBOS','Escolha seu próximo nível.','Internet móvel e KS Play TV em quatro combinações com validade de 30 dias.')}<div class="plans-grid combo-grid">${combos.map(p=>planCard({titulo:p.nome,preco:p.preco,detalhes:[plural(p.telas,'tela de TV','telas de TV'),plural(p.acessos,'acesso de internet','acessos de internet'),'30 dias de validade'],mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o combo ${p.nome}: ${plural(p.telas,'tela de TV','telas de TV')} + ${plural(p.acessos,'acesso de internet','acessos de internet')}, com 30 dias de validade, no valor de ${precoMensagem(p.preco)}.`,destaque:p.destaque,selo:p.selo,tipo:'combo'})).join('')}</div></div></section>`;
+}
+
+export function comparisonSection() {
+  const rows = [
+    ...planosTv.map(p=>({nome:`KS Play TV · ${plural(p.telas,'tela','telas')}`,inclui:plural(p.telas,'tela simultânea','telas simultâneas'),validade:p.validade,preco:p.preco,mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o plano KS PLAY TV de ${plural(p.telas,'tela','telas')} no valor de ${precoMensagem(p.preco)}.`})),
+    ...combos.map(p=>({nome:p.nome,inclui:`${plural(p.telas,'tela de TV','telas de TV')} + ${plural(p.acessos,'acesso de internet','acessos de internet')}`,validade:p.validade,preco:p.preco,mensagem:`Olá! Vim pelo site da KS NET ILIMITADA e gostaria de contratar o combo ${p.nome}: ${plural(p.telas,'tela de TV','telas de TV')} + ${plural(p.acessos,'acesso de internet','acessos de internet')}, com 30 dias de validade, no valor de ${precoMensagem(p.preco)}.`}))
+  ];
+  return `<section class="section comparison-section" id="comparativo"><div class="shell">${sectionHeading('05 / COMPARATIVO','Compare e decida com clareza.','Confira telas, acessos, validade e preço em uma única visão.')}<div class="comparison-wrap"><table><thead><tr><th scope="col">Plano</th><th scope="col">O que inclui</th><th scope="col">Validade</th><th scope="col">Valor</th><th scope="col"><span class="sr-only">Contratação</span></th></tr></thead><tbody><tr class="comparison-group"><th colspan="5" scope="colgroup">KS Play TV</th></tr>${rows.map((p,i)=>`${i===planosTv.length?'<tr class="comparison-group"><th colspan="5" scope="colgroup">Combos de internet + TV</th></tr>':''}<tr><th scope="row">${esc(p.nome)}</th><td>${esc(p.inclui)}</td><td>${p.validade} dias</td><td class="comparison-price">${moeda(p.preco)}</td><td><a href="${whatsapp(p.mensagem)}" target="_blank" rel="noopener noreferrer" aria-label="Contratar ${esc(p.nome)} pelo WhatsApp">Contratar ${icon('arrow')}</a></td></tr>`).join('')}</tbody></table></div><p class="comparison-note">Valores dos planos individuais de internet: consulte nossa equipe.</p></div></section>`;
+}
+
+export function hiringSection() {
+  return `<section class="section hiring-section" id="como-contratar"><div class="shell hiring-layout"><div>${sectionHeading('06 / CONTRATAÇÃO','Da escolha à conversa, sem complicação.','O atendimento acontece pelo WhatsApp oficial da KS NET ILIMITADA.')}${waButton('Falar com a equipe',mensagens.geral,{variant:'outline',iconName:'arrow'})}</div><ol class="hiring-steps"><li><span>01</span><div><h3>Escolha sua opção</h3><p>Compare os planos de TV e os combos. Para internet móvel, consulte as opções disponíveis.</p></div></li><li><span>02</span><div><h3>Inicie a conversa</h3><p>O botão do plano abre o WhatsApp com as informações selecionadas.</p></div></li><li><span>03</span><div><h3>Receba orientação</h3><p>A equipe confirma as condições e orienta os próximos passos de acesso e instalação.</p></div></li></ol></div></section>`;
+}
+
+export function finalCtaSection() {
+  return `<section class="section final-cta"><div class="shell final-cta__inner"><img src="/images/logo.webp" width="136" height="136" alt="" loading="lazy"><div><span class="section-index">PRONTO PARA COMEÇAR?</span><h2>Sua próxima conexão começa com uma conversa.</h2><p>Escolha um plano ou fale com a equipe para encontrar a opção disponível para você.</p></div><div class="final-cta__actions">${waButton('Contratar pelo WhatsApp',mensagens.geral,{variant:'gold',iconName:'arrow'})}${button('Comparar planos','/combos',{variant:'outline',iconName:'layers'})}</div></div></section>`;
 }
 
 export function resellerSection() {
@@ -82,11 +94,11 @@ export function supportSection() {
 }
 
 export function pageIntro(title, text, label) {
-  return `<section class="page-intro electric-background"><canvas class="electric-canvas" data-electric="intro" aria-hidden="true"></canvas><div class="shell"><span class="section-index">${esc(label)}</span><h1>${title}</h1><p>${text}</p></div></section>`;
+  return `<section class="page-intro"><div class="shell"><span class="section-index">${esc(label)}</span><h1>${title}</h1><p>${text}</p></div></section>`;
 }
 
 export function home() {
-  return `${hero()}${pillars()}${divider()}${benefits()}${divider()}${internetSection()}${divider()}${tvSection()}${divider()}${combosSection()}${divider()}${resellerSection()}${divider()}${downloadSection()}${divider()}${installSection()}${divider()}${faqSection()}${divider()}${supportSection()}`;
+  return `${hero()}${benefits()}${internetSection()}${tvSection()}${combosSection()}${comparisonSection()}${hiringSection()}${resellerSection()}${downloadSection()}${installSection()}${faqSection()}${finalCtaSection()}`;
 }
 
 export function legalPage(kind) {

@@ -94,8 +94,8 @@ public/downloads/          APK oficial
 src/data/                  preços, contatos e metadados editáveis
 src/components/            navegação e componentes de planos
 src/pages/                 conteúdo das seções e páginas
-src/styles/                estilos responsivos
-src/scripts/               navegação, GA4 e efeitos elétricos procedurais
+src/styles/                estilos responsivos e camada estática do redesign
+src/scripts/               navegação móvel e evento opcional do GA4
 scripts/build.mjs          geração das páginas estáticas e arquivos de SEO
 scripts/dev.mjs            servidor local com recompilação
 scripts/check.mjs          verificações principais
@@ -111,5 +111,5 @@ dist/                      saída gerada, não versionada
 - ID de medição do GA4, se a empresa optar pela integração.
 - Confirmação jurídica e comercial sobre o catálogo autorizado da KS Play TV e revisão final dos textos legais.
 
-Arte da seção KS Play TV e versão tratada da captura produzidas por geração de imagem para este projeto. Logomarca oficial preservada conforme arquivo fornecido.
+Os efeitos usam Canvas 2D e CSS. Em `src/scripts/energy.js`, a lista `sources` associa cada região ao formato do percurso, à cor e à duração do ciclo em segundos. Os estados de interação, reflexos e divisores estão em `src/styles/energy.css`. A animação acompanha a visibilidade das regiões, o estado da aba e a preferência de movimento reduzido do navegador. A arte de TV e a captura tratada acompanham a logomarca oficial fornecida.
 Os prompts e a origem de cada recurso visual estão em `ASSETS.md`.

@@ -1,0 +1,105 @@
+/* The canvas bounds include breathing room for branches outside the conductor. */
+.hero-brandmark { isolation:isolate; }
+.hero-brandmark::before {
+  inset:-25%;
+  background:radial-gradient(ellipse, #0f5eff61 15%, #007aff34 39%, #00d9ff10 56%, transparent 70%);
+  filter:none;
+}
+.hero-brandmark::after {
+  content:""; position:absolute; z-index:-1; inset:6% -4% -8%; border-radius:50%;
+  background:radial-gradient(ellipse at 38% 83%, #216dff50, transparent 62%);
+  pointer-events:none;
+}
+.hero .hero-device .phone-frame {
+  box-shadow:0 0 0 1px #aeceed, 3px 2px 0 3px #132944, 14px 24px 50px #000a, 0 0 58px #006bff38;
+}
+.hero .energy-field, .plan-card .energy-field, .final-cta .energy-field {
+  position:absolute; display:block; pointer-events:none; user-select:none;
+  border:0; max-width:none;
+}
+.hero-brandmark .field-ring, .plan-card .field-frame {
+  --field-pad:24px;
+  inset:calc(-1 * var(--field-pad));
+  width:calc(100% + 2 * var(--field-pad));
+  height:calc(100% + 2 * var(--field-pad));
+}
+.hero-brandmark .field-ring { --field-pad:32px; z-index:-1; }
+.hero > .field-ribbon { width:46%; height:68px; bottom:2%; right:0; }
+.plan-card .field-frame { z-index:2; }
+.plan-card { isolation:isolate; --metal:#6fb5de; }
+.plan-card--blue { --metal:#73eaff; --shine:#00bfff; }
+.plan-card--gold { --metal:#ffe89c; --shine:#ffc400; }
+.plan-card--blue, .plan-card--blue:hover {
+  background:radial-gradient(ellipse at 90% -20%,#104c99 0,transparent 56%),linear-gradient(150deg,#0b2650,#071326 63%,#0a1d39);
+  border-color:#2883ff;
+  box-shadow:inset 0 1px 1px #9de8ff80,inset 0 -2px 18px #006aff1a,0 0 0 3px #0c398134,0 9px 32px #004ac233;
+}
+.plan-card--gold, .plan-card--gold:hover {
+  background:linear-gradient(124deg,#cca03b18 0%,transparent 19%,#e9c7790b 28%,transparent 40%),radial-gradient(ellipse at 100% 2%,#0b3460,transparent 56%),linear-gradient(153deg,#2a2413,#0c1728 55%,#141817);
+  border-color:#bf9436;
+  box-shadow:inset 0 1px 1px #fff0b5a8,inset -2px -2px 12px #0b6ee52e,0 0 0 3px #b28c3020,0 12px 36px #d39e2521;
+}
+.plan-card--blue .plan-card__price { color:#e4fbff; text-shadow:0 0 19px #409cff68; }
+.plan-card--gold .plan-card__price { color:#ffe28a; text-shadow:0 0 17px #ffc40045; }
+.plan-card__badge { z-index:3; }
+.plan-card--blue .plan-card__badge { background:linear-gradient(115deg,#70efff,#20caff); }
+.plan-card--gold .plan-card__badge,.plan-card--gold .button {
+  background:linear-gradient(112deg,#dfab32,#ffdf79 36%,#fff0a6 48%,#ffd050 66%,#efb82c);
+}
+.plan-card::before {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(230px circle at var(--px,50%) var(--py,40%),color-mix(in srgb,var(--metal) 14%,transparent),transparent 78%);
+  opacity:0; transition:opacity .25s;
+}
+.plan-card:focus-within { outline:1px solid var(--metal); outline-offset:3px; }
+.final-cta { isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 7% 78%,#0d4693aa,transparent 44%),linear-gradient(106deg,#080e1d,#0a203e 67%,#061223); }
+.final-cta__inner { position:relative; z-index:1; }
+.final-cta .field-ribbon { width:min(68%,850px); height:55px; bottom:0; right:0; }
+.hero::after, .combos-section::after, .final-cta::after {
+  content:""; position:absolute; inset:auto 0 0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#0078dd73 25%,#70e9ff 58%,#1e75c059 86%,transparent);
+}
+.electric-button:not(.button--text)::after {
+  content:""; position:absolute; top:-40%; bottom:-40%; left:0; width:34%; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ecffff57,transparent);
+  opacity:0; transform:translateX(-160%) skewX(-20deg);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-brandmark.energy-visible img { animation:mark-arrival .78s cubic-bezier(.2,.7,.24,1) both; }
+  @keyframes mark-arrival { from { opacity:.6; transform:scale(.97); } to { opacity:1; transform:none; } }
+  .energy-entered { animation:field-entry .65s cubic-bezier(.18,.73,.27,1) both; }
+  @keyframes field-entry { from { opacity:.3; translate:0 8px; } to { opacity:1; translate:0 0; } }
+  .plan-card--blue .button::after,.plan-card--gold .button::after {
+    animation:field-sheen 6.8s ease-in-out infinite;
+  }
+  .plan-card--gold .button::after { animation-delay:-2.7s; }
+  @keyframes field-sheen {
+    0%,64% { transform:translateX(-160%) skewX(-20deg); opacity:0; }
+    69% { opacity:.82; }
+    90%,100% { transform:translateX(460%) skewX(-20deg); opacity:0; }
+  }
+  .hero::after,.combos-section::after,.final-cta::after {
+    width:36%; animation:field-current 9s ease-in-out infinite alternate;
+  }
+  @keyframes field-current { from { transform:translateX(0); opacity:.44; } to { transform:translateX(172%); opacity:.9; } }
+  .energy-entered,.hero::after,.combos-section::after,.final-cta::after,
+  .plan-card--blue .button::after,.plan-card--gold .button::after { animation-play-state:paused; }
+  .energy-running .energy-visible.energy-entered,
+  .energy-running :is(.hero,.combos-section,.final-cta).energy-visible::after,
+  .energy-running :is(.plan-card--blue,.plan-card--gold).energy-visible .button::after { animation-play-state:running; }
+  html:not(.energy-running) .hero-brandmark.energy-visible img { animation-play-state:paused; }
+  @media (hover:hover) and (pointer:fine) {
+    .plan-card { transition:transform .28s ease-out,border-color .2s,box-shadow .25s; }
+    .energy-running .plan-card.energy-pointer { transform:perspective(1000px) translateY(-4px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)); }
+    .energy-pointer::before { opacity:1; }
+    .electric-button:not(.button--text):hover::after { opacity:.8; transform:translateX(460%) skewX(-20deg); transition:transform .75s ease-out,opacity .2s; }
+  }
+}
+@media (max-width:760px) {
+  .hero-brandmark .field-ring { --field-pad:21px; }
+  .plan-card .field-frame { --field-pad:12px; }
+  .final-cta .field-ribbon { height:30px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .energy-field,.plan-card .energy-field,.final-cta .energy-field { display:none; }
+}

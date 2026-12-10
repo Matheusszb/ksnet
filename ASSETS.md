@@ -4,7 +4,7 @@
 |---|---|
 | `public/images/logo.webp`, `public/images/favicon.png` | Conversão e redução da logomarca oficial `logo.png`, sem redesenho. |
 | `public/images/aplicativo.webp` | Edição da captura fornecida `painel.webp`, com IP, usuário, perfil de conexão e notificação ocultos. |
-| `public/images/hero-energy.webp` | Imagem gerada para o fundo do hero. Raios animados adicionais são desenhados via Canvas no navegador. |
+| `public/images/hero-energy.webp` | Imagem de fundo do hero. As descargas animadas são desenhadas separadamente em Canvas 2D. |
 | `public/images/ks-play-tv.webp` | Imagem gerada de televisor com arte abstrata, sem programação, marcas ou conteúdo de terceiros. |
 
 Os três últimos arquivos foram produzidos com o ImageGen integrado. A captura original não é copiada para `dist/` e está no `.gitignore`.

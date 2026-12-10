@@ -1,0 +1,218 @@
+/* Estrutura visual da KS NET ILIMITADA. O build acrescenta energy.css após esta base. */
+:root {
+  --bg: #030508;
+  --panel: #060c19;
+  --panel-2: #0b1830;
+  --ink: #fff;
+  --muted: #a4b0c4;
+  --blue: #0055ff;
+  --cyan: #00bfff;
+  --cyan-bright: #00e5ff;
+  --gold: #ffc400;
+  --line: #1a3356;
+  --shell: 1320px;
+}
+body { background: var(--bg); }
+.shell { width: min(var(--shell), calc(100% - 72px)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.reveal, .js-motion .reveal { opacity:1; transform:none; transition:none; }
+.energy-divider span, .faq-item[open] .faq-answer { animation:none; }
+.electric-canvas, .electric-button canvas, .electric-border canvas, .logo-aura canvas { display:none; }
+
+/* Header and common controls */
+.site-header { background:rgba(3,5,8,.94); border-bottom:1px solid #173353; backdrop-filter:blur(16px); }
+.header-inner { height:84px; gap:22px; }
+.brand { width:76px; height:76px; }
+.desktop-nav { gap:clamp(10px,1.25vw,19px); }
+.desktop-nav a { font-size:12px; letter-spacing:.01em; }
+.desktop-nav a[aria-current=page]::after { background:var(--cyan-bright); box-shadow:none; }
+.button { border-radius:10px; font-size:13px; min-height:50px; letter-spacing:0; }
+.button--primary { background:linear-gradient(135deg,#006bff,#0044df); border-color:#299aff; box-shadow:0 8px 22px #0055ff35; }
+.button--outline { border-color:#2687bd; background:#071222; box-shadow:none; }
+.button--quiet { border-color:#28445f; background:#08111e; }
+.button--gold { background:linear-gradient(135deg,#ffdd52,#ffc400); border-color:#ffe78d; color:#07101c; box-shadow:0 8px 22px #ffc4002a; }
+
+/* Hero: the real logo anchors the composition; product image remains separate. */
+.hero { min-height:670px; padding:146px 0 64px; background:url('/images/hero-energy.webp') center/cover no-repeat,#030508; }
+.hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#030508 0%,#030508b5 24%,transparent 61%); pointer-events:none; }
+.hero-grid { grid-template-columns:220px minmax(0,1fr) 270px; gap:38px; align-items:center; }
+.hero-brandmark { position:relative; z-index:2; align-self:center; }
+.hero-brandmark::before { content:""; position:absolute; inset:14%; border-radius:50%; background:#0055ff35; filter:blur(35px); }
+.hero-brandmark img { position:relative; width:100%; height:auto; filter:drop-shadow(0 12px 22px #000b); }
+.hero-copy { max-width:690px; }
+.hero-kicker { display:block; margin-bottom:18px; color:#9ad9f8; font-size:12px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+.hero h1 { font-size:clamp(45px,4.55vw,69px); line-height:1.08; letter-spacing:-.06em; margin-bottom:20px; }
+.hero h1 span { display:block; color:var(--cyan-bright); }
+.hero-copy>p { max-width:630px; color:#d1dfed; font-size:16px; line-height:1.7; }
+.hero-actions { gap:12px; margin-top:30px; }
+.hero-actions .button { min-height:54px; }
+.hero-download { display:inline-flex; align-items:center; gap:9px; margin-top:25px; color:#d2e7f5; font-size:13px; font-weight:700; border-bottom:1px solid #69b8df; padding-bottom:7px; }
+.hero-download:hover { color:var(--cyan-bright); }
+.hero-download .icon { width:16px; height:16px; }
+.hero-device { min-height:430px; }
+.hero-device .phone-frame { width:226px; transform:rotate(6deg); box-shadow:0 0 0 2px #547ca0,16px 25px 45px #000c,0 0 52px #006bff4d; }
+.hero-grain,.hero-floor,.energy-orbit { display:none; }
+
+/* Section rhythm and benefits */
+.section { padding:88px 0; }
+.section-heading { max-width:810px; margin-bottom:36px; }
+.section-index { color:var(--cyan-bright); font-size:11px; letter-spacing:.17em; margin-bottom:14px; }
+.section-heading h2 { font-size:clamp(35px,3.6vw,54px); line-height:1.1; }
+.section-heading p { font-size:15px; line-height:1.65; margin-top:14px; }
+.benefits-section { padding:60px 0 75px; background:#050b15; }
+.benefits-section .section-heading { margin-bottom:32px; }
+.benefits-grid { grid-template-columns:repeat(4,1fr); border:1px solid #1d4168; border-radius:18px; overflow:hidden; background:#071326; }
+.benefit { min-height:195px; padding:28px; background:none; border:0; border-right:1px solid #1d4168; }
+.benefit:last-child { border-right:0; }
+.benefit>.icon { margin-bottom:28px; width:30px; height:30px; color:var(--cyan-bright); }
+.benefit h3 { font-size:17px; margin-bottom:7px; }
+.benefit p { font-size:12px; }
+.internet-section { background:var(--bg); }
+.internet-empty { border-color:#19599c; border-radius:18px; background:linear-gradient(120deg,#091a34,#07111f); padding:30px 36px; }
+.internet-empty h3 { font-size:21px; }
+.empty-symbol { border-radius:18px; }
+
+/* TV and pricing */
+.tv-section { background:#050b15; }
+.tv-feature { min-height:305px; margin:0 0 24px; border-radius:18px; }
+.tv-feature>div { padding:36px; }
+.tv-feature::after { background:linear-gradient(90deg,#050a14 0%,#050a14e8 25%,transparent 75%); }
+.plans-grid { gap:14px; }
+.plan-card { min-height:338px; padding:26px 22px; border-color:#244a75; border-radius:16px; background:linear-gradient(155deg,#0c1c34,#060c19 70%); box-shadow:inset 0 1px #ffffff0b; }
+.plan-card { overflow:visible; scroll-margin-top:115px; }
+.plan-card:hover { border-color:#4cacec; box-shadow:0 12px 36px #0008; }
+.plan-card__top .icon { color:var(--cyan-bright); }
+.plan-card h3 { font-size:18px; letter-spacing:-.03em; }
+.plan-card__price { font-size:37px; margin:25px 0 12px; }
+.plan-card ul { border-color:#27446b; padding-top:16px; }
+.plan-card li { font-size:12px; color:#d0dbec; }
+.plan-card .button { min-height:49px; }
+.combos-section { background:radial-gradient(circle at 79% 0,#0b2a5359,transparent 39%),#030508; }
+.combo-grid { padding-top:15px; }
+.plan-card--combo { min-height:390px; padding-top:34px; }
+.plan-card--combo h3 { font-size:21px; font-weight:800; letter-spacing:-.045em; }
+.plan-card--combo .plan-card__top .icon { width:30px; height:30px; }
+.plan-card__icons { display:inline-flex; align-items:center; gap:3px; color:var(--cyan-bright); }
+.plan-card__icons .icon { width:22px!important; height:22px!important; }
+.plan-card--gold .plan-card__icons { color:var(--gold); }
+.plan-card--combo .plan-card__price { font-size:clamp(36px,3.1vw,48px); color:#fff; }
+.plan-card--combo ul { margin-top:2px; }
+.plan-card__badge { position:absolute; top:-16px; left:18px; padding:7px 12px; border-radius:6px; background:var(--cyan-bright); color:#02101c; font-size:11px; font-weight:800; white-space:nowrap; }
+.plan-card--blue { border:2px solid var(--blue); background:linear-gradient(160deg,#0d2a60,#07132b 45%,#050a13); box-shadow:0 0 0 1px #00bfff3d,0 15px 42px #0055ff2c; }
+.plan-card--blue .button { background:linear-gradient(135deg,#078cff,#0055ff); }
+.plan-card--gold { border:2px solid #c49326; background:linear-gradient(160deg,#27220f,#08142a 49%,#060b14); box-shadow:0 0 0 1px #ffc40031,0 15px 42px #ffc4001f; }
+.plan-card--gold .plan-card__badge { background:var(--gold); }
+.plan-card--gold .plan-card__price { color:#ffe38b; }
+.plan-card--gold .plan-card__top .icon,.plan-card--gold li .icon { color:var(--gold); }
+
+/* Comparison and contracting */
+.comparison-section { background:#050b15; overflow:hidden; }
+.comparison-wrap { overflow-x:auto; border:1px solid #244565; border-radius:16px; background:#071223; }
+.comparison-wrap table { width:100%; border-collapse:collapse; text-align:left; min-width:730px; }
+.comparison-wrap thead { background:#0a1c33; }
+.comparison-wrap th,.comparison-wrap td { padding:15px 20px; border-bottom:1px solid #1d3553; font-size:13px; }
+.comparison-wrap thead th { color:#94bed8; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.comparison-wrap tbody th { font-weight:800; }
+.comparison-wrap tbody td { color:#c0ccdc; }
+.comparison-wrap .comparison-group th { padding:11px 20px; color:var(--cyan-bright); background:#0b203b; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.comparison-price { font-weight:800; color:#fff!important; white-space:nowrap; }
+.comparison-wrap td a { color:var(--cyan-bright); font-weight:800; display:inline-flex; align-items:center; gap:6px; }
+.comparison-wrap td a .icon { width:15px; height:15px; }
+.comparison-note { color:var(--muted); font-size:12px; margin-top:17px; }
+.hiring-section { background:var(--bg); }
+.hiring-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:90px; }
+.hiring-steps { list-style:none; margin:0; padding:0; border-top:1px solid #2b4e70; }
+.hiring-steps li { display:flex; gap:24px; padding:22px 0; border-bottom:1px solid #2b4e70; }
+.hiring-steps li>span { color:var(--cyan-bright); font-size:20px; font-weight:800; }
+.hiring-steps h3 { margin:0 0 5px; font-size:18px; }
+.hiring-steps p { margin:0; max-width:460px; color:var(--muted); font-size:13px; line-height:1.6; }
+
+/* Existing service flows remain available. */
+.reseller-section { background:#050b15; }
+.reseller-grid { gap:70px; }
+.reseller-visual { background:radial-gradient(circle at 80% 10%,#0055ff2f,transparent 50%),#09172a; }
+.download-section { background:var(--bg); }
+.download-grid { gap:50px; }
+.download-phone { min-height:500px; }
+.download-phone .phone-frame { width:218px; }
+.install-section { background:#050b15; }
+.steps li { min-height:165px; }
+.faq-section { background:var(--bg); }
+.final-cta { padding:66px 0; background:linear-gradient(105deg,#081832,#0b2453 58%,#071120); border-top:1px solid #1b5c9f; }
+.final-cta__inner { display:grid; grid-template-columns:125px 1fr auto; align-items:center; gap:30px; }
+.final-cta__inner>img { width:125px; height:125px; object-fit:contain; }
+.final-cta h2 { font-size:clamp(27px,2.6vw,39px); letter-spacing:-.04em; line-height:1.14; margin:0 0 8px; max-width:620px; }
+.final-cta p { margin:0; color:#ccdbee; font-size:13px; line-height:1.5; }
+.final-cta__actions { display:flex; flex-direction:column; gap:10px; }
+.final-cta__actions .button { width:100%; }
+.page-intro { min-height:335px; padding:151px 0 70px; background:linear-gradient(90deg,#030508,#071c3b 83%),#030508; }
+.page-intro h1 { font-size:clamp(42px,4.5vw,64px); }
+.site-footer { background:#030508; }
+
+@media(max-width:1200px) {
+  .hero-grid { grid-template-columns:160px minmax(0,1fr) 230px; gap:24px; }
+  .hero h1 { font-size:clamp(41px,5vw,60px); }
+  .hero-device .phone-frame { width:205px; }
+  .final-cta__inner { grid-template-columns:90px 1fr; }
+  .final-cta__actions { grid-column:2; flex-direction:row; }
+}
+@media(max-width:900px) {
+  .shell { width:min(100% - 48px,760px); }
+  .hero { min-height:650px; }
+  .hero-grid { grid-template-columns:125px 1fr; }
+  .hero-device { display:none; }
+  .benefits-grid { grid-template-columns:repeat(2,1fr); }
+  .benefit:nth-child(2) { border-right:0; }
+  .benefit:nth-child(-n+2) { border-bottom:1px solid #1d4168; }
+  .hiring-layout { gap:40px; }
+}
+@media(max-width:760px) {
+  .shell { width:min(100% - 40px,540px); }
+  .header-inner { height:72px; }
+  .hero { min-height:0; padding:112px 0 62px; background-position:27% center; }
+  .hero::before { background:linear-gradient(90deg,#030508e8,#0305089c); }
+  .hero-grid { display:grid; grid-template-columns:1fr; gap:13px; align-items:start; }
+  .hero-brandmark { grid-column:1; width:126px; margin:0 auto; }
+  .hero-copy { display:contents; }
+  .hero-kicker { grid-column:1; align-self:center; margin:0; font-size:10px; line-height:1.5; text-align:center; }
+  .hero h1 { grid-column:1; font-size:clamp(41px,10vw,58px); margin:8px 0 0; }
+  .hero-copy>p { grid-column:1/-1; font-size:15px; margin:0; }
+  .hero-actions { grid-column:1/-1; margin-top:9px; display:flex; flex-direction:column; }
+  .hero-actions .button { width:100%; font-size:13px; }
+  .hero-download { grid-column:1/-1; margin-top:7px; }
+  .section { padding:69px 0; }
+  .benefits-section { padding:55px 0; }
+  .section-heading h2 { font-size:clamp(34px,8.2vw,45px); }
+  .benefits-grid { grid-template-columns:1fr 1fr; }
+  .benefit { padding:21px; min-height:180px; }
+  .benefit>.icon { margin-bottom:19px; }
+  .benefit h3 { font-size:14px; }
+  .benefit p { font-size:11px; }
+  .tv-feature { min-height:310px; }
+  .tv-feature>div { padding:24px; }
+  .tv-feature .section-heading h2 { font-size:37px; }
+  .plans-grid { grid-template-columns:repeat(2,1fr); }
+  .plan-card--combo { min-height:340px; }
+  .plan-card__badge { font-size:10px; }
+  .hiring-layout { grid-template-columns:1fr; gap:25px; }
+  .final-cta__inner { grid-template-columns:72px 1fr; gap:12px; }
+  .final-cta__inner>img { width:72px; height:72px; }
+  .final-cta h2 { font-size:27px; }
+  .final-cta__actions { grid-column:1/-1; flex-direction:column; }
+}
+@media(max-width:560px) {
+  .plans-grid { grid-template-columns:1fr; }
+  .plan-card { min-height:290px; padding:24px; }
+  .plan-card--combo { min-height:325px; }
+  .plan-card--combo .plan-card__price { font-size:42px; }
+  .benefits-grid { grid-template-columns:1fr 1fr; }
+  .comparison-wrap { margin-right:-20px; border-radius:14px 0 0 14px; }
+}
+@media(max-width:390px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:39px; }
+  .benefits-grid { grid-template-columns:1fr; }
+  .benefit { min-height:0; border-right:0; border-bottom:1px solid #1d4168; }
+  .benefit:last-child { border-bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
